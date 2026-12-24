@@ -17,6 +17,9 @@ return {
           [vim.diagnostic.severity.INFO] = " ",
         },
       },
+      -- Full message under the cursor's line only. Since nvim 0.11 diagnostics
+      -- show no text by default, just the sign-column icons above.
+      virtual_lines = { current_line = true },
     })
 
     vim.api.nvim_create_autocmd("LspAttach", {
