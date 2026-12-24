@@ -1,8 +1,7 @@
 # AeroSpace — tiling window manager
 # Reference: https://nikitabobko.github.io/AeroSpace/guide
 #
-# Keybindings are ported from the old skhd + yabai setup so the muscle memory
-# carries over: alt focuses, alt+shift moves, ctrl+alt joins.
+# Keybindings: alt focuses, alt+shift moves, ctrl+alt joins.
 
 config-version = 2
 
@@ -13,13 +12,12 @@ auto-reload-config = true
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 
-# 'tiles' is the closest equivalent of yabai's bsp layout
+# New workspaces tile; alt-comma switches a container to accordion
 default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
 accordion-padding = 30
 
-# yabai: mouse_follows_focus on
-# The sketchybar trigger keeps the layout indicator and the per-workspace app
+# The mouse follows focus. The sketchybar trigger keeps the layout indicator and the per-workspace app
 # icons in step with the focused window.
 on-focus-changed = [
     'move-mouse window-lazy-center',
@@ -44,8 +42,7 @@ exec-on-workspace-change = [
     'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 ]
 
-# yabai: window_gap 6, {left,right,bottom}_padding 6
-# The top gap clears sketchybar, which is configured per-display. Both bars sit
+# 6px gaps between and around windows. The top gap clears sketchybar, which is configured per-display. Both bars sit
 # flush against the top edge, so the gap is just bar height plus 6px of
 # breathing room: built-in 39 + 6, external 35 + 6.
 gaps.inner.horizontal = 6
@@ -55,7 +52,7 @@ gaps.outer.bottom     = 6
 gaps.outer.right      = 6
 gaps.outer.top        = [{ monitor.'built-in' = 45 }, 41]
 
-# yabai: rule --add app="..." manage=off
+# Apps that open floating instead of tiled
 on-window-detected = [
     { if = 'test %{app-bundle-id} = com.apple.systempreferences', run = 'layout floating' },
     { if = 'test %{app-bundle-id} = com.apple.calculator', run = 'layout floating' },
@@ -77,8 +74,6 @@ on-window-detected = [
     alt-g = 'focus-monitor right'
 
     # -- Switching Workspaces --
-    # New vs. the skhd setup: yabai rode on macOS Spaces, so ctrl-<n> switched
-    # them. AeroSpace workspaces are its own, so they need real bindings.
 
     alt-1 = 'workspace 1'
     alt-2 = 'workspace 2'
@@ -95,20 +90,20 @@ on-window-detected = [
     # fires and sketchybar's layout indicator would sit stale until something
     # else refreshed it. Each one re-triggers the event by hand.
 
-    # yabai: space --rotate 270. Flips the container's orientation.
+    # Flip the container's orientation; tiles / accordion layout
     alt-shift-r = ['layout horizontal vertical', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
     alt-slash = ['layout tiles horizontal vertical', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
     alt-comma = ['layout accordion horizontal vertical', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
 
-    # yabai: window --toggle float
+    # Float / tile the window
     alt-shift-t = ['layout floating tiling', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
 
     # -- Modifying Window Size --
 
-    # yabai: window --toggle zoom-fullscreen
+    # Toggle fullscreen
     alt-shift-m = ['fullscreen', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
 
-    # yabai: space --balance
+    # Give every window an equal share
     alt-shift-e = 'balance-sizes'
 
     alt-minus = 'resize smart -50'
@@ -122,7 +117,7 @@ on-window-detected = [
     alt-shift-k = 'move up'
     alt-shift-l = 'move right'
 
-    # yabai: window --warp. Re-parents the window next to its neighbour.
+    # Join the neighbour in that direction: both windows share a new container
     ctrl-alt-h = 'join-with left'
     ctrl-alt-j = 'join-with down'
     ctrl-alt-k = 'join-with up'
@@ -147,7 +142,7 @@ on-window-detected = [
 
     # -- Controlling AeroSpace --
 
-    # Replaces the old `brew services restart yabai`
+    # Reload this config
     ctrl-alt-r = 'reload-config'
     # Suspend tiling without quitting, for when a window needs to be left alone
     ctrl-alt-q = 'enable toggle'
