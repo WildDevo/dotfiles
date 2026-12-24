@@ -4,25 +4,25 @@ return {
   config = function()
     local lualine = require("lualine")
 
+    -- Catppuccin Frappé (same palette as kitty/tmux/sketchybar/herdr)
     local colors = {
-      blue = "#80a7ea",
-      green = "#a6e3a1",
-      violet = "#FF61EF",
-      yellow = "#FFDA7B",
-      orange = "#fab387",
-      red = "#FF4A4A",
-      black = "#1e1e2e",
-      white = "#414559",
-      bg = "#303446",
+      blue = "#8caaee",
+      green = "#a6d189",
+      yellow = "#e5c890",
+      orange = "#ef9f76", -- peach
+      red = "#e78284",
+      black = "#232634", -- crust: dark text on the coloured pills
+      white = "#414559", -- surface0
+      bg = "#303446", -- base
       subtext1 = "#b5bfe2",
-	    subtext0 = "#a5adce",
-	    overlay2 = "#949cbb",
-	    overlay1 = "#838ba7",
-	    overlay0 = "#737994",
-	    surface2 = "#626880",
-	    surface1 = "#51576d",
-	    surface0 = "#414559",
-	    base = "#303446",
+      subtext0 = "#a5adce",
+      overlay2 = "#949cbb",
+      overlay1 = "#838ba7",
+      overlay0 = "#737994",
+      surface2 = "#626880",
+      surface1 = "#51576d",
+      surface0 = "#414559",
+      base = "#303446",
     }
 
     local my_theme = {
