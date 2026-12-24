@@ -9,6 +9,11 @@ typeset -U path PATH
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/opt/homebrew/bin:$PATH"
 
+# Tab completions that Homebrew formulae install (fd, rg, gh, aerospace, ...).
+# `brew shellenv` would add this; PATH is set by hand here, so add it too. It
+# has to be on fpath before oh-my-zsh runs compinit.
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+
 # GNU coreutils & friends from Homebrew, ahead of the BSD versions
 for d in /opt/homebrew/opt/*/libexec/gnubin(N); do export PATH=$d:$PATH; done
 # I actually like that man grep gives the BSD grep man page
