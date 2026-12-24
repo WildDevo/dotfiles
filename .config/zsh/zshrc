@@ -1,0 +1,19 @@
+# Entry point for the zsh config. Sources the other files in a fixed order:
+# PATH entries are prepended, so order changes which binary wins.
+
+# Powerlevel10k instant prompt. Must stay at the top: anything that may need
+# console input (password prompts, [y/n] confirmations) goes above this block.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+source ~/.config/zsh/path.zsh         # PATH: homebrew, gnubin, ... (before omz so plugins can find tools)
+source ~/.config/zsh/omz.zsh          # oh-my-zsh, theme, plugins (asdf plugin adds its shims)
+source ~/.config/zsh/env.zsh          # exported variables
+source ~/.config/zsh/aliases.zsh
+source ~/.config/zsh/keybindings.zsh
+
+# Prompt. `p10k configure` rewrites this file in place. Without this variable
+# it would write ~/.p10k.zsh instead and append a line sourcing it to this file.
+typeset -g POWERLEVEL9K_CONFIG_FILE=~/.config/zsh/p10k.zsh
+[[ ! -f $POWERLEVEL9K_CONFIG_FILE ]] || source $POWERLEVEL9K_CONFIG_FILE
