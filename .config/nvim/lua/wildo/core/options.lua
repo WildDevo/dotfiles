@@ -48,6 +48,10 @@ opt.undofile = true
 -- keep 8 lines visible above/below the cursor
 opt.scrolloff = 8
 
+-- ms without typing before CursorHold fires (default 4000); drives the
+-- reload-changed-files check in autocmds.lua
+opt.updatetime = 250
+
 -- :s already previews in place; "split" also lists off-screen matches
 opt.inccommand = "split"
 
