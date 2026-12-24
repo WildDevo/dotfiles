@@ -116,7 +116,15 @@ return {
       end,
     })
 
-    -- No vim.lsp.enable() here: mason-lspconfig's automatic_enable turns on
-    -- every installed server. The server list lives in mason.lua.
+    -- Every other installed server is enabled by mason-lspconfig's
+    -- automatic_enable (list in mason.lua). These two are excluded there and
+    -- enabled only when their runtime is on PATH; otherwise they fail to start
+    -- on every Erlang/Elixir file.
+    if vim.fn.executable("erl") == 1 then
+      vim.lsp.enable("erlangls")
+    end
+    if vim.fn.executable("elixir") == 1 then
+      vim.lsp.enable("elixirls")
+    end
   end,
 }

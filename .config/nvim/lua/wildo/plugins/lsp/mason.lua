@@ -28,7 +28,8 @@ return {
       -- The single list of language servers. Each is installed if missing and,
       -- via automatic_enable (on by default), enabled with vim.lsp.enable().
       -- Per-server settings go in lspconfig.lua as vim.lsp.config() calls.
-      -- Anything else installed through :Mason is enabled too.
+      -- Anything else installed through :Mason is enabled too, except the
+      -- excluded ones below.
       ensure_installed = {
         "ts_ls",
         "html",
@@ -43,6 +44,9 @@ return {
         "erlangls",
         "gopls",
       },
+      -- These can't start without their language runtime on PATH, so
+      -- lspconfig.lua enables them only when erl / elixir are found.
+      automatic_enable = { exclude = { "erlangls", "elixirls" } },
     })
 
     mason_tool_installer.setup({
