@@ -10,6 +10,7 @@ fi
 source ~/.config/zsh/path.zsh         # PATH: homebrew, gnubin, ... (before omz so plugins can find tools)
 source ~/.config/zsh/omz.zsh          # oh-my-zsh, theme, plugins (asdf plugin adds its shims)
 source ~/.config/zsh/env.zsh          # exported variables
+source ~/.config/zsh/history.zsh      # after omz, which sets its own history defaults
 source ~/.config/zsh/aliases.zsh
 source ~/.config/zsh/keybindings.zsh
 source ~/.config/zsh/tools.zsh        # fzf, zoxide (zoxide wants to load last)
