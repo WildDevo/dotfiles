@@ -13,7 +13,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({ { import = "wildo.plugins" }, { import = "wildo.plugins.lsp" } }, {
   install = {
-    colorscheme = { "nightfly" },
+    colorscheme = { "catppuccin-frappe" },
   },
   checker = {
     enabled = true,
