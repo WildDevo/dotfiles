@@ -42,5 +42,14 @@ opt.splitbelow = true -- split horizontal window to the bottom
 -- turn off swapfile
 opt.swapfile = false
 
+-- undo history survives closing a file (kept in ~/.local/state/nvim/undo)
+opt.undofile = true
+
+-- keep 8 lines visible above/below the cursor
+opt.scrolloff = 8
+
+-- :s already previews in place; "split" also lists off-screen matches
+opt.inccommand = "split"
+
 -- tab line
 opt.showtabline = 2
