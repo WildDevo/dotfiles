@@ -20,6 +20,20 @@ if (( $+commands[fzf] )); then
   source <(fzf --zsh)
 fi
 
+# SketchyBar's outdated-packages counter (items/brew.sh) only refreshes on the
+# brew_update event, so send it after brew commands that change the count.
+if (( $+commands[sketchybar] )); then
+  brew() {
+    command brew "$@"
+    local ret=$?
+    case $1 in
+      update|upgrade|install|reinstall|uninstall|remove|rm)
+        sketchybar --trigger brew_update >/dev/null 2>&1 ;;
+    esac
+    return $ret
+  }
+fi
+
 # zoxide: `z <part of a path>` jumps to the best match among dirs you've
 # visited; `zi` picks one with fzf. Its docs ask for it to load last.
 if (( $+commands[zoxide] )); then
