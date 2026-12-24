@@ -151,6 +151,11 @@ Keys (`prefix` is the default `Ctrl-b`):
 The mouse is on. The terminal settings assume kitty (true colour and curly
 underlines) but work in any modern terminal.
 
+Shift+Enter reaches programs that ask for it, such as Claude Code (newline).
+In kitty this needs the [kitty](#kitty) config too, since kitty otherwise
+sends Shift+Enter as a plain Enter. Detach and reattach tmux after installing,
+and restart Claude Code.
+
 ## Neovim
 
 Needs **Neovim 0.11 or newer**.
