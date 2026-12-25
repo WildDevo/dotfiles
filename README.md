@@ -158,11 +158,11 @@ and restart Claude Code.
 
 ## Neovim
 
-Needs **Neovim 0.11 or newer**.
+Needs **Neovim 0.12 or newer** (the Treesitter plugin's `main` branch requires it).
 
 ```sh
 xcode-select --install   # skip if you already have the command line tools
-brew install neovim ripgrep fd node
+brew install neovim ripgrep fd node tree-sitter-cli
 ln -s ~/dotfiles/.config/nvim ~/.config/nvim
 nvim
 ```
@@ -175,6 +175,7 @@ compiles its parsers. Give it a minute, then restart Neovim.
 |---|---|
 | `ripgrep` | Telescope live grep |
 | `fd` | Faster file finding |
+| `tree-sitter-cli` | Treesitter compiles its parsers with it (use Homebrew's, not npm's) |
 | `node` | Mason installs most language servers with npm (TypeScript, HTML, CSS, Svelte, GraphQL, Emmet, Prisma, Pyright) |
 | Xcode command line tools | `make` and a C compiler for telescope-fzf-native and Treesitter parsers |
 | A Nerd Font in your terminal | File and diagnostic icons |
