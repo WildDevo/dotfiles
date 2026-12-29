@@ -110,7 +110,8 @@ macOS version, so installing one changes what that command means in your
 shell.
 
 Also included: 100,000 lines of history with duplicates removed, Option+←/→
-moving by word, tab completion for Homebrew-installed tools, and an `ssh`
+moving by word, tab completion for Homebrew-installed tools, autosuggestions
+that fall back to tab completion when history has no match, and an `ssh`
 alias that sends `TERM=xterm-256color`, because many servers don't know
 kitty's terminal type.
 

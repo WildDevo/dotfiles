@@ -6,4 +6,6 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # hooks redraws so order barely matters, but older zsh wraps only the widgets
 # that already exist when it loads.
 plugins=(git asdf zsh-autosuggestions zsh-syntax-highlighting)
+# Suggest from history first; when nothing matches, from what Tab would complete.
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 source $ZSH/oh-my-zsh.sh
