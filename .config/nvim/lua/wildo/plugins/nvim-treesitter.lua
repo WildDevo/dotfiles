@@ -59,9 +59,6 @@ return {
       vim.keymap.set("x", "<bs>", function()
         vim.treesitter.select("child", vim.v.count1)
       end, { desc = "Shrink treesitter selection" })
-
-      -- enable nvim-ts-context-commentstring plugin for commenting tsx and jsx
-      require("ts_context_commentstring").setup({})
     end,
   },
   {
