@@ -20,9 +20,9 @@ return {
                 keys = {
                     { icon = " ", key = "e", desc = "New File", action = ":ene | startinsert" },
                     { icon = " ", key = "E", desc = "File Explorer", action = ":lua Snacks.explorer()" },
-                    { icon = "󰱼 ", key = "f", desc = "Find File", action = ":Telescope find_files" },
-                    { icon = " ", key = "g", desc = "Find Word", action = ":Telescope live_grep" },
-                    { icon = " ", key = "r", desc = "Recent Files", action = ":Telescope oldfiles" },
+                    { icon = "󰱼 ", key = "f", desc = "Find File", action = ":lua Snacks.picker.files()" },
+                    { icon = " ", key = "g", desc = "Find Word", action = ":lua Snacks.picker.grep()" },
+                    { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.picker.recent()" },
                     { icon = " ", key = "q", desc = "Quit", action = ":qa" },
                 },
             },

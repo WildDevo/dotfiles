@@ -11,7 +11,7 @@ sections; nothing here requires installing everything.
 | [kitty](#kitty) | Terminal | [MesloLGS NF font](#fonts) |
 | [zsh](#zsh) | oh-my-zsh, Powerlevel10k prompt, fzf and zoxide | A Nerd Font in your terminal |
 | [tmux](#tmux) | Rounded Catppuccin status bar, vim-style panes, clipboard copy | Nothing (best in kitty) |
-| [Neovim](#neovim) | LSP, completion, Telescope, Treesitter | A Nerd Font in your terminal |
+| [Neovim](#neovim) | LSP, completion, fuzzy finding, Treesitter | A Nerd Font in your terminal |
 | [AeroSpace](#aerospace) | Tiling window manager | Nothing (leaves room for SketchyBar) |
 | [SketchyBar](#sketchybar) | Menu bar with workspaces, media, GitHub and status items | AeroSpace for workspaces, [fonts](#fonts) |
 
@@ -173,11 +173,11 @@ compiles its parsers. Give it a minute, then restart Neovim.
 
 | Dependency | Why |
 |---|---|
-| `ripgrep` | Telescope live grep |
+| `ripgrep` | Live grep |
 | `fd` | Faster file finding |
 | `tree-sitter-cli` | Treesitter compiles its parsers with it (use Homebrew's, not npm's) |
 | `node` | Mason installs most language servers with npm (TypeScript, HTML, CSS, Svelte, GraphQL, Emmet, Prisma, Pyright) |
-| Xcode command line tools | `make` and a C compiler for telescope-fzf-native and Treesitter parsers |
+| Xcode command line tools | A C compiler for Treesitter parsers |
 | A Nerd Font in your terminal | File and diagnostic icons |
 
 **Optional language runtimes.** Mason also tries to install these servers,
