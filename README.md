@@ -21,11 +21,6 @@ These configs target **macOS on Apple Silicon** with [Homebrew](https://brew.sh)
 in `/opt/homebrew`. The steps assume the repo is cloned to `~/dotfiles`;
 change the paths if you put it elsewhere.
 
-Each tool's Homebrew packages are listed in `brew/<tool>.Brewfile`.
-`brew bundle --file=...` installs them, and `brew bundle check --file=...`
-shows whether anything is missing. Optional extras are separate
-`brew install` lines in each section.
-
 Each tool is installed by symlinking its folder into `~/.config`. The configs
 refer to themselves by their `~/.config/...` paths, so they have to live there.
 **If a target already exists, move it aside first**, otherwise `ln -s` puts
@@ -52,15 +47,18 @@ Only needed by the tools that list them above.
   done
   ```
 
-- **SketchyBar extras:** SF Pro, SF Symbols and the app icon font. SketchyBar's
-  Brewfile installs them.
+- **SketchyBar extras:** SF Pro, SF Symbols and the app icon font.
+
+  ```sh
+  brew install --cask font-sf-pro sf-symbols font-sketchybar-app-font
+  ```
 
 ---
 
 ## kitty
 
 ```sh
-brew bundle --file=~/dotfiles/brew/kitty.Brewfile
+brew install --cask kitty
 ln -s ~/dotfiles/.config/kitty ~/.config/kitty
 ```
 
@@ -127,7 +125,7 @@ chmod -R go-w "$(brew --prefix)/share/zsh"
 ## tmux
 
 ```sh
-brew bundle --file=~/dotfiles/brew/tmux.Brewfile
+brew install tmux
 ln -s ~/dotfiles/.config/tmux ~/.config/tmux
 git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 tmux
@@ -165,7 +163,7 @@ Needs **Neovim 0.12 or newer** (the Treesitter plugin's `main` branch requires i
 
 ```sh
 xcode-select --install   # skip if you already have the command line tools
-brew bundle --file=~/dotfiles/brew/nvim.Brewfile
+brew install neovim ripgrep fd node tree-sitter-cli
 ln -s ~/dotfiles/.config/nvim ~/.config/nvim
 nvim
 ```
@@ -209,7 +207,7 @@ Files changed outside Neovim (by git or another tool) reload on their own.
 ## AeroSpace
 
 ```sh
-brew bundle --file=~/dotfiles/brew/aerospace.Brewfile
+brew install --cask nikitabobko/tap/aerospace
 ln -s ~/dotfiles/.config/aerospace ~/.config/aerospace
 open -a AeroSpace
 ```
@@ -240,7 +238,9 @@ installed.
 ## SketchyBar
 
 ```sh
-brew bundle --file=~/dotfiles/brew/sketchybar.Brewfile   # sketchybar, jq and the fonts
+brew tap FelixKratz/formulae
+brew install sketchybar jq
+brew install --cask font-sf-pro sf-symbols font-sketchybar-app-font
 ln -s ~/dotfiles/.config/sketchybar ~/.config/sketchybar
 brew services start sketchybar
 ```
