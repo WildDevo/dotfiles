@@ -2,7 +2,13 @@
 
 source "$HOME/.config/sketchybar/colors.sh"
 
-COUNT=$(brew outdated | wc -l | tr -d ' ')
+# If the check itself fails, show a grey "!" rather than a count of 0, which
+# would look like "everything is up to date".
+if ! OUTDATED="$(brew outdated 2>/dev/null)"; then
+  sketchybar --set "$NAME" label="!" icon.color="$GREY"
+  exit 0
+fi
+COUNT=$(printf '%s' "$OUTDATED" | grep -c .)
 
 COLOR=$RED
 
