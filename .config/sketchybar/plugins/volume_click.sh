@@ -31,10 +31,13 @@ toggle_devices() {
     if [ "${device}" = "$CURRENT" ]; then
       COLOR=$WHITE
     fi
+    # The click script is run by a shell later, so the name must be quoted for
+    # it: names can contain quotes or $ ("Bob's AirPods").
+    printf -v quoted '%q' "$device"
     args+=(--add item volume.device.$COUNTER popup."$NAME" \
            --set volume.device.$COUNTER label="${device}" \
                                         label.color="$COLOR" \
-                 click_script="SwitchAudioSource -s \"${device}\" && sketchybar --set /volume.device\.*/ label.color=$GREY --set \$NAME label.color=$WHITE --set $NAME popup.drawing=off")
+                 click_script="SwitchAudioSource -s $quoted && sketchybar --set /volume.device\.*/ label.color=$GREY --set \$NAME label.color=$WHITE --set $NAME popup.drawing=off")
     COUNTER=$((COUNTER+1))
   done <<< "$(SwitchAudioSource -a -t output)"
 
