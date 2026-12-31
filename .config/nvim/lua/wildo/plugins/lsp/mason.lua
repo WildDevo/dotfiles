@@ -2,7 +2,6 @@ return {
   "williamboman/mason.nvim",
   dependencies = {
     "williamboman/mason-lspconfig.nvim",
-    "WhoIsSethDaniel/mason-tool-installer.nvim",
   },
   config = function()
     -- import mason
@@ -11,7 +10,6 @@ return {
     -- import mason-lspconfig
     local mason_lspconfig = require("mason-lspconfig")
 
-    local mason_tool_installer = require("mason-tool-installer")
 
     -- enable mason and configure icons
     mason.setup({
@@ -47,11 +45,6 @@ return {
       -- These can't start without their language runtime on PATH, so
       -- lspconfig.lua enables them only when erl / elixir are found.
       automatic_enable = { exclude = { "erlangls", "elixirls" } },
-    })
-
-    mason_tool_installer.setup({
-      ensure_installed = {
-      },
     })
   end,
 }
