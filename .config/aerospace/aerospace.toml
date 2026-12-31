@@ -118,10 +118,10 @@ on-window-detected = [
     alt-shift-l = 'move right'
 
     # Join the neighbour in that direction: both windows share a new container
-    ctrl-alt-h = 'join-with left'
-    ctrl-alt-j = 'join-with down'
-    ctrl-alt-k = 'join-with up'
-    ctrl-alt-l = 'join-with right'
+    ctrl-alt-h = ['join-with left', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
+    ctrl-alt-j = ['join-with down', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
+    ctrl-alt-k = ['join-with up', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
+    ctrl-alt-l = ['join-with right', 'exec-and-forget sketchybar --trigger aerospace_focus_change']
 
     # Move window to display left / right and follow it
     alt-shift-s = 'move-node-to-monitor --focus-follows-window left'
