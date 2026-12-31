@@ -41,8 +41,6 @@ case "$SENDER" in
     aerospace layout floating tiling
     update
     ;;
-  "forced") exit 0
-    ;;
   *) update
     ;;
 esac
