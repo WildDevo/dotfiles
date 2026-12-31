@@ -15,10 +15,19 @@ vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "TermClose", "TermLeave"
   end,
 })
 
--- Say so when that happens, so a reload is never silent.
+-- Say what happened, so a reload is never silent. This fires after any outside
+-- change, including when nvim asked and you kept your unsaved edits.
 vim.api.nvim_create_autocmd("FileChangedShellPost", {
   group = augroup,
   callback = function(ev)
-    vim.notify("Reloaded " .. vim.fn.fnamemodify(ev.file, ":~:.") .. " (changed outside nvim)", vim.log.levels.INFO)
+    local path = vim.api.nvim_buf_get_name(ev.buf)
+    local name = vim.fn.fnamemodify(path, ":~:.")
+    if not vim.uv.fs_stat(path) then
+      vim.notify(name .. " was deleted outside nvim", vim.log.levels.WARN)
+    elseif vim.bo[ev.buf].modified then
+      vim.notify(name .. " changed outside nvim; kept your unsaved edits", vim.log.levels.WARN)
+    else
+      vim.notify("Reloaded " .. name .. " (changed outside nvim)", vim.log.levels.INFO)
+    end
   end,
 })
