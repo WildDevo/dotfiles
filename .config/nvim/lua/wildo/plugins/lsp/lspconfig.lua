@@ -74,17 +74,6 @@ return {
 
     vim.lsp.config("*", { capabilities = capabilities })
 
-    vim.lsp.config("svelte", {
-      on_attach = function(client, bufnr)
-        vim.api.nvim_create_autocmd("BufWritePost", {
-          pattern = { "*.js", "*.ts" },
-          callback = function(ctx)
-            client:notify("$/onDidChangeTsOrJsFile", { uri = ctx.file })
-          end,
-        })
-      end,
-    })
-
     vim.lsp.config("graphql", {
       filetypes = { "graphql", "gql", "svelte", "typescriptreact", "javascriptreact" },
     })
