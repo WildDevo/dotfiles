@@ -239,6 +239,15 @@ them elsewhere.
 integration, which the [zsh](#zsh) config loads. Without that config, run
 `wt config shell install` instead.
 
+Optional, for Claude Code:
+
+```sh
+wt config plugins claude install             # claude --worktree goes through wt; 🤖/💬 in wt list
+wt config plugins claude install-statusline  # folder, branch and changes in Claude's status line
+```
+
+Both write to `~/.claude/settings.json`, not to this repo.
+
 ## AeroSpace
 
 ```sh
