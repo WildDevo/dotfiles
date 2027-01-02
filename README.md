@@ -163,41 +163,9 @@ and restart Claude Code.
 
 ### Sessions and agents
 
-`tmux-agents/` is a small plugin that lists your tmux sessions and the Claude
-Code and Codex agents running in them, with what each one is doing. It needs
-`/usr/bin/python3`, which comes with the Xcode command line tools
-(`xcode-select --install`).
-
-`prefix a` opens the sidebar in every window you visit. Press it again to
-focus the sidebar, and once more to close it everywhere. `prefix A` shows the
-same list, plus windows, in a popup.
-
-| State | Meaning |
-|---|---|
-| `?` red | Waiting for you: a permission or a question |
-| `✓` green | Finished since you last looked at it |
-| spinner | Working, and for how long |
-| `○` grey | Idle |
-
-| Key in the list | Action |
-|---|---|
-| `Enter` or click | Go to the session, window or agent |
-| `j` `k`, `g` `G` | Move, first / last |
-| `/` | Filter |
-| `n` | New session: a name, then optionally a folder |
-| `c` | New agent in a new window of the selected session (otherwise the current one) |
-| `r` | Rename the session |
-| `x` | End the session, or stop the agent |
-| `q` | Close |
-
-Nothing is installed into the agents. Claude Code's state comes from the files
-it keeps in `~/.claude/sessions`, and Codex's from its terminal title. Neither
-is a documented interface, so an update could change them; an agent whose state
-can't be read shows `·`.
-
-To change the defaults, set these in `tmux.conf` above the line that loads the
-plugin: `@agents_sidebar_key`, `@agents_popup_key`, `@agents_jump_key` and
-`@agents_sidebar_width` (34).
+`prefix a`, `A` and `g` come from tmux-agents, a separate plugin that lists tmux
+sessions and the Claude Code and Codex agents running in them. `tmux.conf`
+loads it from `~/Projects/tmux-agents` and skips it if it isn't there.
 
 ## Neovim
 
