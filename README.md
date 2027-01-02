@@ -148,6 +148,8 @@ Keys (`prefix` is the default `Ctrl-b`):
 | `prefix o` | Open the current folder in Finder |
 | `prefix Ctrl-l` | Clear the screen |
 | `prefix r` | Reload the config |
+| `prefix a` / `prefix A` | [Sessions and agents](#sessions-and-agents): sidebar / popup |
+| `prefix g` | Jump to the agent that needs you |
 | `Ctrl-h j k l` | Move between panes, and between Neovim splits if you use the [Neovim](#neovim) config |
 | Copy mode: `v`, `Ctrl-v`, `y` | Select, block select, copy to the macOS clipboard (stays in copy mode; `q` leaves) |
 
@@ -158,6 +160,44 @@ Shift+Enter reaches programs that ask for it, such as Claude Code (newline).
 In kitty this needs the [kitty](#kitty) config too, since kitty otherwise
 sends Shift+Enter as a plain Enter. Detach and reattach tmux after installing,
 and restart Claude Code.
+
+### Sessions and agents
+
+`tmux-agents/` is a small plugin that lists your tmux sessions and the Claude
+Code and Codex agents running in them, with what each one is doing. It needs
+`/usr/bin/python3`, which comes with the Xcode command line tools
+(`xcode-select --install`).
+
+`prefix a` opens the sidebar in every window you visit. Press it again to
+focus the sidebar, and once more to close it everywhere. `prefix A` shows the
+same list, plus windows, in a popup.
+
+| State | Meaning |
+|---|---|
+| `?` red | Waiting for you: a permission or a question |
+| `✓` green | Finished since you last looked at it |
+| spinner | Working, and for how long |
+| `○` grey | Idle |
+
+| Key in the list | Action |
+|---|---|
+| `Enter` or click | Go to the session, window or agent |
+| `j` `k`, `g` `G` | Move, first / last |
+| `/` | Filter |
+| `n` | New session: a name, then optionally a folder |
+| `c` | New agent in a new window of the selected session (otherwise the current one) |
+| `r` | Rename the session |
+| `x` | End the session, or stop the agent |
+| `q` | Close |
+
+Nothing is installed into the agents. Claude Code's state comes from the files
+it keeps in `~/.claude/sessions`, and Codex's from its terminal title. Neither
+is a documented interface, so an update could change them; an agent whose state
+can't be read shows `·`.
+
+To change the defaults, set these in `tmux.conf` above the line that loads the
+plugin: `@agents_sidebar_key`, `@agents_popup_key`, `@agents_jump_key` and
+`@agents_sidebar_width` (34).
 
 ## Neovim
 
