@@ -166,6 +166,8 @@ and restart Claude Code.
 `prefix a`, `A` and `g` come from tmux-agents, a separate plugin that lists tmux
 sessions and the Claude Code and Codex agents running in them. `tmux.conf`
 loads it from `~/Projects/tmux-agents` and skips it if it isn't there.
+With it, a window's pill turns red while its agent waits for you and green once
+it has finished and you haven't looked yet.
 
 ## Neovim
 
