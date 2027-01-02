@@ -11,7 +11,7 @@ if (( $+commands[fzf] )); then
     export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
   fi
   # Catppuccin Frappé. No bg colour, so kitty's translucent background shows
-  # through (same as herdr's panel_bg = "reset").
+  # through.
   export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border=rounded \
 --color=bg+:#414559,fg:#c6d0f5,fg+:#c6d0f5,hl:#e78284,hl+:#e78284 \
 --color=info:#ca9ee6,prompt:#ca9ee6,pointer:#f2d5cf,spinner:#f2d5cf \

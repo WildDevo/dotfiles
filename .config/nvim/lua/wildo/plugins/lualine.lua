@@ -4,7 +4,7 @@ return {
   config = function()
     local lualine = require("lualine")
 
-    -- Catppuccin Frappé (same palette as kitty/tmux/sketchybar/herdr)
+    -- Catppuccin Frappé (same palette as kitty/tmux/sketchybar)
     local colors = {
       blue = "#8caaee",
       green = "#a6d189",
