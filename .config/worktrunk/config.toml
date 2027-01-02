@@ -1,0 +1,8 @@
+# worktrunk (wt) user config. ~/.config/worktrunk/config.toml is a symlink to
+# this file; the folder itself stays local, because worktrunk also writes
+# approvals.toml and a lock file there. Reference: `wt config create --help`
+# prints every option with its default, or see https://worktrunk.dev/config/
+
+# Shell integration is loaded from zsh/tools.zsh rather than by
+# `wt config shell install`, which would append a line to zshrc.
+skip-shell-integration-prompt = true

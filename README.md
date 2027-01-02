@@ -1,6 +1,6 @@
 # dotfiles
 
-My macOS setup: kitty, zsh, tmux, Neovim, AeroSpace and SketchyBar, all themed
+My macOS setup: kitty, zsh, tmux, Neovim, worktrunk, AeroSpace and SketchyBar, all themed
 with [Catppuccin Frappé](https://catppuccin.com/palette).
 
 Every tool is independent. Pick the ones you want and follow only their
@@ -12,6 +12,7 @@ sections; nothing here requires installing everything.
 | [zsh](#zsh) | oh-my-zsh, Powerlevel10k prompt, fzf and zoxide | A Nerd Font in your terminal |
 | [tmux](#tmux) | Rounded Catppuccin status bar, vim-style panes, clipboard copy | Nothing (best in kitty) |
 | [Neovim](#neovim) | LSP, completion, fuzzy finding, Treesitter | A Nerd Font in your terminal |
+| [worktrunk](#worktrunk) | Git worktrees for working on several branches or agents side by side | [zsh](#zsh) for its shell integration, or its own installer |
 | [AeroSpace](#aerospace) | Tiling window manager | Nothing (leaves room for SketchyBar) |
 | [SketchyBar](#sketchybar) | Menu bar with workspaces, media, GitHub and status items | AeroSpace for workspaces, [fonts](#fonts) |
 
@@ -102,6 +103,7 @@ back into that file.
 |---|---|
 | `brew install fzf fd` | Ctrl-R fuzzy history, Ctrl-T insert a file path, Alt-C jump into a subfolder (fd makes them faster and respects `.gitignore`) |
 | `brew install zoxide` | `z <part of a path>` jumps to a folder you've visited before |
+| `brew install worktrunk` | Shell integration for [worktrunk](#worktrunk): `wt switch` changes folders, and `wt` gets tab completion |
 | `brew install asdf` | Language version manager; the oh-my-zsh plugin adds its shims |
 | `brew install coreutils findutils gnu-sed gnu-tar grep` | GNU versions of `ls`, `sed`, `grep`, … ahead of macOS's BSD ones |
 
@@ -203,6 +205,25 @@ mapping. A few to start with:
 | `gs` + motion, `gss` | Replace with the yanked text |
 
 Files changed outside Neovim (by git or another tool) reload on their own.
+
+## worktrunk
+
+[worktrunk](https://worktrunk.dev) (`wt`) creates, lists, merges and removes
+git worktrees, one folder per branch, so several branches or agents can be
+worked on side by side.
+
+```sh
+brew install worktrunk
+mkdir -p ~/.config/worktrunk
+ln -s ~/dotfiles/.config/worktrunk/config.toml ~/.config/worktrunk/config.toml
+```
+
+Only the config file is linked. worktrunk also saves the commands you've
+approved (`approvals.toml`) in that folder, and those stay on your machine.
+
+`wt switch` changes your shell's folder through worktrunk's shell
+integration, which the [zsh](#zsh) config loads. Without that config, run
+`wt config shell install` instead.
 
 ## AeroSpace
 
