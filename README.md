@@ -148,6 +148,8 @@ Keys (`prefix` is the default `Ctrl-b`):
 | `prefix o` | Open the current folder in Finder |
 | `prefix Ctrl-l` | Clear the screen |
 | `prefix r` | Reload the config |
+| `prefix a` / `prefix A` | [Sessions and agents](#sessions-and-agents): sidebar / popup |
+| `prefix g` | Jump to the agent that needs you |
 | `Ctrl-h j k l` | Move between panes, and between Neovim splits if you use the [Neovim](#neovim) config |
 | Copy mode: `v`, `Ctrl-v`, `y` | Select, block select, copy to the macOS clipboard (stays in copy mode; `q` leaves) |
 
@@ -158,6 +160,12 @@ Shift+Enter reaches programs that ask for it, such as Claude Code (newline).
 In kitty this needs the [kitty](#kitty) config too, since kitty otherwise
 sends Shift+Enter as a plain Enter. Detach and reattach tmux after installing,
 and restart Claude Code.
+
+### Sessions and agents
+
+`prefix a`, `A` and `g` come from tmux-agents, a separate plugin that lists tmux
+sessions and the Claude Code and Codex agents running in them. `tmux.conf`
+loads it from `~/Projects/tmux-agents` and skips it if it isn't there.
 
 ## Neovim
 
