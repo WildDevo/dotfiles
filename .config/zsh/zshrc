@@ -13,7 +13,7 @@ source ~/.config/zsh/env.zsh          # exported variables
 source ~/.config/zsh/history.zsh      # after omz, which sets its own history defaults
 source ~/.config/zsh/aliases.zsh
 source ~/.config/zsh/keybindings.zsh
-source ~/.config/zsh/tools.zsh        # fzf, zoxide (zoxide wants to load last)
+source ~/.config/zsh/tools.zsh        # fzf, worktrunk, zoxide (zoxide wants to load last)
 
 # Prompt. `p10k configure` rewrites this file in place. Without this variable
 # it would write ~/.p10k.zsh instead and append a line sourcing it to this file.

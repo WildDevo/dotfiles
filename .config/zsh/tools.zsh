@@ -1,5 +1,5 @@
 # CLI tools that hook into the shell. Each block is skipped if the tool isn't
-# installed (brew install fzf zoxide).
+# installed (brew install fzf worktrunk zoxide).
 
 # fzf: Ctrl-R fuzzy history, Ctrl-T insert a file path, Alt-C cd into a subdir
 # (Alt = left Option, via kitty's macos_option_as_alt).
@@ -32,6 +32,13 @@ if (( $+commands[sketchybar] )); then
     esac
     return $ret
   }
+fi
+
+# worktrunk (wt): git worktrees for parallel agents. The wrapper lets
+# `wt switch` change this shell's directory; also loads completions.
+# `wt config shell install` would append this to zshrc instead.
+if (( $+commands[wt] )); then
+  eval "$(command wt config shell init zsh)"
 fi
 
 # zoxide: `z <part of a path>` jumps to the best match among dirs you've
