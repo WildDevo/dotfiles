@@ -221,6 +221,10 @@ ln -s ~/dotfiles/.config/worktrunk/config.toml ~/.config/worktrunk/config.toml
 Only the config file is linked. worktrunk also saves the commands you've
 approved (`approvals.toml`) in that folder, and those stay on your machine.
 
+New worktrees go in `~/worktrees/<repo>/<branch>`, for example
+`~/worktrees/dotfiles/fix-login`. Change `worktree-path` in the config to put
+them elsewhere.
+
 `wt switch` changes your shell's folder through worktrunk's shell
 integration, which the [zsh](#zsh) config loads. Without that config, run
 `wt config shell install` instead.

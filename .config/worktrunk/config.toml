@@ -6,3 +6,10 @@
 # Shell integration is loaded from zsh/tools.zsh rather than by
 # `wt config shell install`, which would append a line to zshrc.
 skip-shell-integration-prompt = true
+
+# Where new worktrees go: ~/worktrees/<repo>/<branch>, e.g.
+# ~/worktrees/dotfiles/fix-login. sanitize turns feature/auth into
+# feature-auth, one folder per branch. Override it per project with a
+# [projects."github.com/<owner>/<repo>"] table here, per shell with
+# WORKTRUNK_WORKTREE_PATH, or once with `wt switch --create x --path <dir>`.
+worktree-path = "~/worktrees/{{ repo }}/{{ branch | sanitize }}"
